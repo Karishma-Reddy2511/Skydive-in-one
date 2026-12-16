@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Skydive craze: pick your device</title>
+<meta name="claude:search" content="A step-by-step interactive guide to trying AI agents that control a computer, such as OpenAI Skydive, Opensky, Freefall and Gemini Live on phones. Choose your device, pick a method and tick off each step.">
+<style>
+:root{color-scheme:light;--bg:#fff0ee;--card:#fff;--ink:#4a0d2e;--mute:#85405f;--line:#ffc2b0;--go:#c2185b;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a0a1d;--card:#44132f;--ink:#ffeef3;--mute:#f4b4c8;--line:#8a3550;--go:#ff8a3d;--on:#2a0a1d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a0a1d;--card:#44132f;--ink:#ffeef3;--mute:#f4b4c8;--line:#8a3550;--go:#ff8a3d;--on:#2a0a1d}
+.hero{background:linear-gradient(120deg,#b4145a,#c2410c);border-radius:20px;padding:24px;color:#fff}.hero p{color:#fff;margin:0}summary{cursor:pointer;color:var(--go);font-size:.9rem}details{margin-top:4px;color:var(--mute);font-size:.95rem}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:32px 18px}h1{font-size:2.1rem;line-height:1.1;margin:0 0 8px}h2{font-size:1.1rem;margin:26px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;padding:10px 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--on)}
+label{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;overflow-wrap:anywhere}
+input{width:20px;height:20px;flex:none;accent-color:var(--go)}a{color:var(--go)}p{color:var(--mute)}progress{width:100%;accent-color:var(--go)}
+</style></head><body><main>
+<div class="hero"><h1>The Skydive craze</h1><p>AI that sees your screen and clicks for you. Here’s how to try it.</p></div>
+<h2>Why is everyone talking about it?</h2>
+<p>OpenAI’s Skydive lets you talk or type while it works in your Mac apps. It can point to a setting, explain where it is, or change it for you. You can give new instructions while it’s working, and press Stop to end the task. Open-source apps such as Opensky and Freefall offer a similar idea.</p>
+<h2>What’s new</h2>
+<p>14 December 2026: OpenAI <a href="https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html" target="_blank" rel="noopener">launched Skydive</a>. OpenAI says Plus and Business Standard users will <a href="https://www.fastcompany.com/91658001/openai-skydive-ai-model-release" target="_blank" rel="noopener">get it for a limited time over the holidays</a>. Google also announced <a href="https://www.androidheadlines.com/2026/12/google-gemini-agent-proactive-assistant-gemini-live.html" target="_blank" rel="noopener">Gemini Live upgrades for phones</a>.</p>
+<h2>Pick your device</h2>
+<div class="row" id="os"></div>
+<h2 id="mh" hidden>Choose how to try it</h2><div class="row" id="ways"></div>
+<p id="need"></p><progress id="bar" value="0" max="1" hidden aria-label="Steps done"></progress><div id="steps"></div>
+<h2>Stay safe</h2>
+<p>These tools can see your screen. Close banking, passwords and private files. Never share your API key. API use may cost money. Don’t install them on a work computer without IT approval.</p>
+<p>By Karishma Reddy</p>
+</main><script>
+const L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const rel=L('https://github.com/saadkamal/opensky/releases/latest','Opensky download page');
+const D=(t,d)=>t+'<details><summary>More detail</summary>'+d+'</details>';
+const key=[D('Get a Google API key.','Open '+L('https://aistudio.google.com/apikey','Google AI Studio')+', sign in with your Google account, select Create API key and copy it. Treat it like a password.'),D('Paste the key into Opensky.','Open Settings → Connection, choose “Gemini Live · Google AI Studio”, paste and save. Gemini Live streams your microphone and screen changes, even while you’re quiet.'),D('Try your first task.','Say or type “Open Downloads”. Watch the screen while it works and press Stop if it does something unexpected.')];
+const test=D('Test it without a key.','Choose “Skip for now”, type “label Hello” and press Enter. A label should appear on your screen.');
+const open=['Download the version for your computer from the '+rel+' and install it.',test,...key];
+const W={
+sky:['Skydive (official)','Needs a Mac and ChatGPT Pro or a Business Premium seat. Rolling out gradually; Pro users in the EEA, UK and Switzerland are excluded.',[D('Update the ChatGPT Mac app.','Open the app menu and select Check for Updates. Sign in to your Pro account or Business workspace.'),D('Select Skydive in the sidebar.','It’s at the bottom. If it’s missing, the rollout may not have reached you yet.'),D('Allow the permissions.','Allow Screen Recording so it can see, then the separate permission to click and type. The microphone is only needed for voice.'),D('Choose a shortcut and open it.','Control + Space is the default. Command + D switches between voice and typing.'),D('Ask for help.','Try “Where do I turn on dark mode?” and then “Can you turn it on for me?” '+L('https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac','Official guide')),D('Stop when you’re done.','Select Stop, or press Esc twice within a second. Skydive uses the same allowance as ChatGPT Work and Codex.')]],
+free:['Freefall (free app)','Needs macOS 14 or later. It isn’t signed by Apple, so your Mac hasn’t verified it.',['Download it from '+L('https://freefall.run','freefall.run')+'.','If your Mac blocks it, and you accept the risk, go to System Settings → Privacy & Security → Open Anyway.','Pick “Demo model” to try it without a key.','For real tasks, add your Gemini, OpenAI or Claude key.','Hold Control + Space and say what you want.']],
+mac:['Opensky','The ready-made Mac download is for Apple silicon.',open],
+box:['Opensky in a sandbox','A throwaway Windows. Needs Pro, Enterprise or Education. Closing it deletes everything inside.',[D('Open Windows features.','Click Start and type “Turn Windows features on or off”.'),D('Switch on the sandbox.','Tick “Windows Sandbox”, click OK and restart. If it won’t start later, check that virtualisation is on in your BIOS.'),D('Open Windows Sandbox from Start.','A fresh Windows appears in its own window.'),'Inside the sandbox, open the browser.',...open]],
+vm:['Home edition: VirtualBox','A pretend PC inside your PC, for Windows Home. It needs plenty of free memory and storage.',['Install '+L('https://www.virtualbox.org/wiki/Downloads','VirtualBox')+'.','Get the '+L('https://www.microsoft.com/software-download/windows11','Windows 11 disc image')+'.',D('Create the virtual machine.','Click New and choose the disc image. Give Windows 11 at least 4 GB of memory, 2 processors and 64 GB of storage, then follow the setup.'),'Inside the new Windows, open the browser.',...open]],
+win:['Opensky directly','Quickest, but it can see and control your real PC.',open],
+lin:['Opensky','Downloads support X11, or Omarchy with Hyprland, on one display.',open],
+gem:['Gemini Live','Not the same as Skydive. What it can do varies by account and region.',[D('Get the Gemini app.','Install or update it from your app store, then sign in. '+L('https://gemini.google.com','Gemini on the web')),D('Start Gemini Live.','Tap the Live button and allow the microphone.'),D('Share your screen or camera.','Use the sharing buttons if your account has them. Hide passwords and banking details first.'),D('Ask for one small task.','Start with something harmless and check what it did.')]]};
+const O={Mac:['sky','free','mac'],Windows:['box','vm','win'],Linux:['lin'],Phone:['gem']};
+const $=i=>document.getElementById(i);
+function btns(el,list,fn,name){el.innerHTML='';return list.map(k=>{const b=document.createElement('button');b.textContent=name(k);b.setAttribute('aria-pressed',false);b.onclick=()=>{[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));fn(k)};el.append(b);return b})}
+function show(k){const [,need,s]=W[k];$('need').textContent=need;$('steps').innerHTML=s.map(x=>`<label><input type="checkbox"><span>${x}</span></label>`).join('');const bar=$('bar');bar.hidden=false;bar.max=s.length;bar.value=0;$('steps').onchange=()=>bar.value=$('steps').querySelectorAll(':checked').length}
+btns($('os'),Object.keys(O),o=>{$('mh').hidden=false;$('need').textContent='';$('steps').innerHTML='';$('bar').hidden=true;const b=btns($('ways'),O[o],show,k=>W[k][0]);if(b.length==1)b[0].click()},k=>k);
+</script></body></html>
